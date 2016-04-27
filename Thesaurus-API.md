@@ -206,23 +206,6 @@ Delegate contract to another person
 
 
 
-## Finalable 
-
-Contract can be frozed, e.g. specified functions (state changers)       can not be called in the future after call `froze` function
-
-
-
-
-#### ```froze() returns ()```
-
-    
-
-
-
-Change contract state to `frozen` state
-
-**Notice:** ``finalized` functions is unaccessable after call this`
-
 ## HumanAgentStorage 
 
 
@@ -425,18 +408,6 @@ Delegate contract to another person
 
 
 
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
-
-
-
 #### ```isEqualComponents(KObject _to) returns (bool)```
 
     
@@ -535,18 +506,6 @@ Get property by name
 
 
 
-#### ```froze() returns ()```
-
-    
-
-
-
-Change contract state to `frozen` state
-
-**Notice:** ``finalized` functions is unaccessable after call this`
-
-
-
 #### ```isEqualObject(KObject _to) returns (bool)```
 
     
@@ -601,18 +560,6 @@ Change contract state to `frozen` state
 
 
 
-
-
-
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
 
 
 
@@ -682,18 +629,6 @@ Delegate contract to another person
 
 
 
-#### ```froze() returns ()```
-
-    
-
-
-
-Change contract state to `frozen` state
-
-**Notice:** ``finalized` functions is unaccessable after call this`
-
-
-
 #### ```morphismLength() returns (uint256)```
 
     
@@ -739,18 +674,6 @@ Change contract state to `frozen` state
 
 
 
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
-
-
-
 #### ```delegate(address _owner) returns ()```
 
     
@@ -764,18 +687,6 @@ Destroy contract and scrub a data
 Delegate contract to another person
 
 
-
-
-
-#### ```froze() returns ()```
-
-    
-
-
-
-Change contract state to `frozen` state
-
-**Notice:** ``finalized` functions is unaccessable after call this`
 
 
 
@@ -911,11 +822,11 @@ Delegate contract to another person
 
 
 
-#### ```pollDown(string _termName, uint256 _shares) returns ()```
+#### ```pollDown(string _termName, uint256 _count) returns ()```
 
     
         
-* **_shares**: count of shares
+* **_count**: count of refunded shares
         
 * **_termName**: name of term
         
@@ -929,13 +840,13 @@ Decrease shares for given term
 
 
 
-#### ```pollUp(string _termName, Knowledge _poll, uint256 _shares) returns ()```
+#### ```pollUp(string _termName, Knowledge _value, uint256 _count) returns ()```
 
     
         
-* **_shares**: how much shares given for increase
+* **_value**: knowledge presents given term
         
-* **_poll**: knowledge presents given term
+* **_count**: how much shares given for increase
         
 * **_termName**: name of term
         
@@ -945,7 +856,7 @@ Decrease shares for given term
 
 Increase poll for given term
 
-**Notice:** `Given knownledge should be `finalized``
+**Notice:** `Given knownledge should be delegated to me`
 
 ## Token 
 
@@ -1015,10 +926,14 @@ Delegate contract to another person
 #### ```unapprove(address _address) returns ()```
 
     
+        
+* **_address**: target address
+        
+    
 
 
 
-Synonym for approve(_address, 0)
+Reset count of tokens approved for given address
 
 
 
@@ -1155,4 +1070,65 @@ Burn the token values from owner balance and from total
 Transfer self tokens to given address
 
 **Notice:** ``_value` tokens will be sended to `_to``
+
+## Voting 
+
+
+
+
+
+
+#### ```up(Voting.Poll _poll, address _voter, address _value, Token _shares, uint256 _count) returns ()```
+
+    
+        
+* **_value**: voter variant value
+        
+* **_count**: how much votes are given
+        
+* **_shares**: token represents vote
+        
+* **_poll**: ref to `Poll` structure
+        
+    
+
+
+
+Increase poll shares for given variant
+
+
+
+
+
+#### ```kingOfMountain(Voting.Poll _poll) returns ()```
+
+    
+        
+* **_poll**: ref to `Poll` structure
+        
+    
+
+
+
+Calc poll of target and set current according     to high vote results
+
+
+
+
+
+#### ```down(Voting.Poll _poll, address _voter, Token _shares, uint256 _count) returns ()```
+
+    
+        
+* **_count**: how much shares will decreased
+        
+* **_poll**: ref to `Poll` structure
+        
+    
+
+
+
+Decrease poll shares of given voter
+
+
 

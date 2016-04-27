@@ -624,6 +624,18 @@ Delegate contract to another person
 
 
 
+#### ```getNameOf(address _knowledge) returns (string)```
+
+    
+
+
+
+
+
+
+
+
+
 #### ```thesaurusGet(uint256 _index) returns (string)```
 
     
@@ -674,18 +686,6 @@ Delegate contract to another person
 
 
 
-
-
-
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
 
 
 
@@ -771,6 +771,22 @@ Delegate contract to another person
 
 
 
+#### ```getProperty(string _name) returns (string)```
+
+    
+        
+* **_name**: property name
+        
+    
+
+
+
+Get property by name
+
+
+
+
+
 #### ```isEqualObject(KObject _to) returns (bool)```
 
     
@@ -825,18 +841,6 @@ Delegate contract to another person
 
 
 
-
-
-
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
 
 
 
@@ -951,18 +955,6 @@ Delegate contract to another person
 
 
 
-#### ```kill() returns ()```
-
-    
-
-
-
-Destroy contract and scrub a data
-
-**Notice:** `Only owner can kill me`
-
-
-
 #### ```delegate(address _owner) returns ()```
 
     
@@ -995,7 +987,7 @@ Delegate contract to another person
 
 ## Mortal 
 
-
+Contract for objects that can be morder
 
 
 
