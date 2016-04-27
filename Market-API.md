@@ -312,13 +312,19 @@ Destroy contract and scrub a data
 
 
 
-#### ```MarketRegulator(Token _shares, HumanAgentStorage _thesaurus) returns ()```
+#### ```pollDown(Knowledge _asset, uint256 _count) returns ()```
 
+    
+        
+* **_count**: count of refunded shares
+        
+* **_asset**: asset for applying the rule
+        
     
 
 
 
-
+Decrease poll for given asset
 
 
 
@@ -331,6 +337,26 @@ Destroy contract and scrub a data
  **Return**: `MarketAgent` instance 
 
 Sign a contract with sender for trading on market
+
+
+
+
+
+#### ```pollUp(Knowledge _asset, MarketRule _rule, uint256 _count) returns ()```
+
+    
+        
+* **_count**: how much shares given for increase
+        
+* **_rule**: the rule is maked for given asset
+        
+* **_asset**: asset for applying the rule
+        
+    
+
+
+
+Increase poll for given asset
 
 
 
@@ -363,44 +389,6 @@ Deal done callback, market regulation is maked according      the rules taked fr
 
 
 Delegate contract to another person
-
-
-
-
-
-#### ```pollUp(Knowledge _asset, MarketRule _rule, uint256 _count) returns ()```
-
-    
-        
-* **_count**: how much shares given for increase
-        
-* **_rule**: the rule is maked for given asset
-        
-* **_asset**: asset for applying the rule
-        
-    
-
-
-
-Increase poll for given asset
-
-
-
-
-
-#### ```pollDown(Knowledge _asset, uint256 _count) returns ()```
-
-    
-        
-* **_count**: count of refunded shares
-        
-* **_asset**: asset for applying the rule
-        
-    
-
-
-
-Decrease poll for given asset
 
 
 
