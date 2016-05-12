@@ -2,51 +2,38 @@
 
 *All Solidity contracts can be compiled with [online compiler](http://chriseth.github.io/browser-solidity/) or another compatible.*
 
-The first you need **Core** DAO contract but a 
-lot of AIRA contracts use the **AddressArray** library and it should be
-compiled and loaded to [network](https://github.com/airalab/core/wiki/AIRA-Network) first.
+#### Prepare
 
-### AddressArray linrary linking
+1. [Network connection](https://github.com/airalab/core/wiki/AIRA-Network)
+2. Clone [airalab/core](https://github.com/airalab/core) by **GIT** or download [zip](https://github.com/airalab/core/archive/master.zip)
+3. Install [Node.js](https://nodejs.org) for automatical contract deploying
+4. Enter to repo and run `npm install`
 
-The **AddressArray** deploy code seems like:
+### AIRA Deploy tool
 
-    var addressarrayContract = web3.eth.contract([{"constant":true,"inputs":[{"name":"_data","type":"address[]"},{"name":"_to","type":"address[]"}],"name":"isEqual","outputs":[{"name":"","type":"bool"}],"type":"function"},{"constant":false,"inputs":[{"name":"_data","type":"address[] storage"},{"name":"_index","type":"uint256"}],"name":"remove","outputs":[],"type":"function"},{"constant":false,"inputs":[{"name":"_data","type":"address[]"},{"name":"_value","type":"address"}],"name":"indexOf","outputs":[{"name":"","type":"uint256"}],"type":"function"},{"constant":false,"inputs":[{"name":"_data","type":"address[] storage"},{"name":"_index","type":"uint256"},{"name":"_value","type":"address"}],"name":"insert","outputs":[],"type":"function"}]);
-    var addressarray = addressarrayContract.new(
-       {
-         from: web3.eth.accounts[0], 
-         data: '6060604052610301806100126000396000b...
-         gas: 3000000
-       }, function(e, contract){
-        console.log(e, contract);
-        if (typeof contract.address != 'undefined') {
-             console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash);
-        }
-    })
+This tool is used for automatical *Solidity* files search, compilation/linking and deploy into network contracts and libraries.
 
-The next is see Web3 deploy code for **DAO Core**:
+**AIRA Deploy** have arguments:
 
-    var _name = "MyDAO" ;
-    var _description = "My first DAO" ;
-    var coreContract = web3.eth.contract([{"constan....
-    var core = coreContract.new(
-    _name,
-    _description,
-    {
-     from: web3.eth.accounts[0], 
-     data: '6060604052604051611ac5380380611ac583398101604.... 
-     gas: 3000000
-    }, function(e, contract){
-    console.log(e, contract);
-    if (typeof contract.address != 'undefined') {
-         console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash);
-    }
-    })
+    Usage: node ./aira_deploy.js -I [DIRS] -C [NAME] -A [ARGUMENTS] [--rpc] [--library] --abi
+    
+    Options:
+      -I         Append source file dirs                [default: ""]
+      -C         Contract name                          [required]
+      -A         Contract constructor arguments [JSON]  [default: "[]"]
+      --library  Store deployed library address       
+      --rpc      Web3 RPC provider                      [default: "http://localhost:8545"]
 
-Somethere in `data` field you see `__AddressArray__________________________`,
-this place reserved for **AddressArray** library address.
+Usage example:
 
-*Replace `__AddressArray__________________________` for **AddressArray** 
-address given in previous step, deploy.*
+    $ ./aira_deploy.js -C Market
+
+When success it print deployed contract address, e.g.
+
+    $ ./aira_deploy.js -C Market 
+    Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
+
+**Notice:** the `-A` key is used for contract constructor arguments in *JSON*. 
 
 ### DAO Core basic 
 
@@ -56,9 +43,13 @@ The **DAO Core** provide functionality:
 
 * Infrastructure node list
 * Contract template list
-* Knowledge & contract storage
 
-#### DAO Token
+**Deploy**
+
+    $ ./aira_deploy.js -C Core -A '["MyDAO", "My first DAO"]' 
+    Deployed: 0x759131e037466200a26edfeaa1c49bd271605f1d
+
+#### Token
 
 The first create DAO currency based on *Token concept*.
 The [Token](https://github.com/airalab/core/wiki/Market-API#token) is 
@@ -66,26 +57,41 @@ a contract that store balance of virtual currency for any address.
 Also *Token* provide functionality for money transfers and approving
 mechanism.
 
-For *Token* creation simple deploy `token.sol` contract from [airalab core repo](https://github.com/airalab/core).
+**Deploy**
+
+    $ ./aira_deploy.js -C Token -A '["Shares", "S"]'
+    Deployed: 0x389e5993bf07d81593afe320df9c8ed555e0c8a5
+
+**Using**
+
+The first you need take *Token* ABI by command
+
+    $ ./aira_deploy.js -C Token --abi
+    var Token = [{"constant":true,"inputs":[],"name":"name...
+
+The next select a token by address and store in the var in *geth* console
+
+    > var Token = [{"constant":true,"inputs":[],"name":"name...
+    > var token = eth.contract(Token).at("0x389e5993bf07d81593afe320df9c8ed555e0c8a5")
 
 Token `owner` can call `emission` and `burn` methods for increase or decrease
 total token values, e.g:
 
-    > token.getTotalSupply()
+    > token.totalSupply()
     0
     > token.owner()
     "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
     > eth.accounts[0]
     "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
     > token.emission(100, {from: eth.accounts[0], gas: 1000000})
-    > token.getTotalSupply()
+    > token.totalSupply()
     100
 
 Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Token* node into DAO infrastructure:
 
     > core.setNode("token", token.address, "github://airalab/core/token.sol", {from: eth.accounts[0], gas: 1000000})
 
-#### DAO Market
+#### Market
 
 The next is creating [Market](https://github.com/airalab/core/wiki/Market-API#market) for
 DAO internal trading. *Market* is a special infrastructure node for store [Lot](https://github.com/airalab/core/wiki/Market-API#lot) list
@@ -93,6 +99,13 @@ and fast search for requered sale/buy tokens.
 
 The *Lot* is a contract for automatical token exchange, the both members of deal
 (saler and buyer) approve lot for transfer and lot make a transfer automatical. 
+
+**Deploy**
+
+    $ ./aira_deploy.js -C Market 
+    Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
+
+**Using**
 
 Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Market* node into DAO infrastructure:
 
