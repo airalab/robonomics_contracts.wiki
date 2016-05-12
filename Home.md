@@ -13,7 +13,7 @@
 
 This tool is used for automatical *Solidity* files search, compilation/linking and deploy into network contracts and libraries.
 
-**AIRA Deploy** have arguments:
+**AIRA Deploy** arguments:
 
     Usage: node ./aira_deploy.js -I [DIRS] -C [NAME] -A [ARGUMENTS] [--rpc] [--library] --abi
     
@@ -49,11 +49,22 @@ The **DAO Core** provide functionality:
     $ ./aira_deploy.js -C Core -A '["MyDAO", "My first DAO"]' 
     Deployed: 0x759131e037466200a26edfeaa1c49bd271605f1d
 
+#### Library ode
+
+Many *AIRA* contracts use [libraries](https://github.com/airalab/core/tree/master/sol/lib).
+Before deploying contracts you need register libs first:
+
+    ./aira_deploy.js -C AddressArray --library
+    ./aira_deploy.js -C Voting --library
+
+Libraries addreses will be stored into `.libs.json` file and will linked automatical in the future. 
+
 #### Token
 
 The first create DAO currency based on *Token concept*.
+
 The [Token](https://github.com/airalab/core/wiki/Market-API#token) is 
-a contract that store balance of virtual currency for any address.
+a contract that store balance of virtual currency for any address. 
 Also *Token* provide functionality for money transfers and approving
 mechanism.
 
