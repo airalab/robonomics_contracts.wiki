@@ -1,6 +1,4 @@
-## My first DAO
-
-*All Solidity contracts can be compiled with [online compiler](http://chriseth.github.io/browser-solidity/) or another compatible.*
+## My first DAO (for developers)
 
 #### Prepare
 
@@ -15,22 +13,26 @@ This tool is used for automatical *Solidity* files search, compilation/linking a
 
 **AIRA Deploy** arguments:
 
-    Usage: node ./aira_deploy.js -I [DIRS] -C [NAME] -A [ARGUMENTS] [--rpc] [--library] --abi
+    Usage: /usr/bin/node ./aira_deploy.js -I [DIRS] -C [NAME] -A [ARGUMENTS] [-O] [--rpc URI] [--library] [--creator] [--abi] [--bytecode]
     
     Options:
-      -I         Append source file dirs                [default: ""]
-      -C         Contract name                          [required]
-      -A         Contract constructor arguments [JSON]  [default: "[]"]
-      --library  Store deployed library address       
-      --rpc      Web3 RPC provider                      [default: "http://localhost:8545"]
+      -I          Append source file dirs                      [default: ""]
+      -C          Contract name                                [required]
+      -A          Contract constructor arguments [JSON]        [default: "[]"]
+      -O          Enable compiler optimization               
+      --rpc       Web3 RPC provider                            [default: "http://localhost:8545"]
+      --library   Store deployed library address after deploy
+      --creator   Generate contract creator library and exit 
+      --bytecode  Print compiled and linked bytecode         
+      --abi       Print contract ABI and exit
 
 Usage example:
 
-    $ ./aira_deploy.js -C Market
+    $ ./aira_deploy.js -O -C Market
 
 When success it print deployed contract address, e.g.
 
-    $ ./aira_deploy.js -C Market 
+    $ ./aira_deploy.js -O -C Market 
     Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
 
 **Notice:** the `-A` key is used for contract constructor arguments in *JSON*. 
@@ -39,14 +41,11 @@ When success it print deployed contract address, e.g.
 
 The full information about core methods available at [Core API refs](https://github.com/airalab/core/wiki/Core-API).
 
-The **DAO Core** provide functionality:
-
-* Infrastructure node list
-* Contract template list
+The **DAO Core** is a true core of your organisation, this contract is a gate to your infrastructure. It contains list of modules e.g. token, market, cashflow, crowdsale, regulators...
 
 **Deploy**
 
-    $ ./aira_deploy.js -C Core -A '["MyDAO", "My first DAO"]' 
+    $ ./aira_deploy.js -O -C Core -A '["MyDAO", "My first DAO"]' 
     Deployed: 0x759131e037466200a26edfeaa1c49bd271605f1d
 
 #### Library ode
@@ -54,8 +53,9 @@ The **DAO Core** provide functionality:
 Many *AIRA* contracts use [libraries](https://github.com/airalab/core/tree/master/sol/lib).
 Before deploying contracts you need register libs first:
 
-    ./aira_deploy.js -C AddressArray --library
-    ./aira_deploy.js -C Voting --library
+    ./aira_deploy.js -O -C AddressList --library
+    ./aira_deploy.js -O -C AddressMap --library
+    ./aira_deploy.js -O -C Voting --library
 
 Libraries addreses will be stored into `.libs.json` file and will linked automatical in the future. 
 
@@ -70,7 +70,7 @@ mechanism.
 
 **Deploy**
 
-    $ ./aira_deploy.js -C Token -A '["Shares", "S"]'
+    $ ./aira_deploy.js -O -C Token -A '["Shares", "S", 0, 10]'
     Deployed: 0x389e5993bf07d81593afe320df9c8ed555e0c8a5
 
 **Using**
@@ -89,14 +89,9 @@ Token `owner` can call `emission` and `burn` methods for increase or decrease
 total token values, e.g:
 
     > token.totalSupply()
-    0
+    10
     > token.owner()
     "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
-    > eth.accounts[0]
-    "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
-    > token.emission(100, {from: eth.accounts[0], gas: 1000000})
-    > token.totalSupply()
-    100
 
 Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Token* node into DAO infrastructure:
 
@@ -113,7 +108,7 @@ The *Lot* is a contract for automatical token exchange, the both members of deal
 
 **Deploy**
 
-    $ ./aira_deploy.js -C Market 
+    $ ./aira_deploy.js -O -C Market 
     Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
 
 **Using**
