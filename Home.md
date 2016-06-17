@@ -1,124 +1,58 @@
 ## My first DAO
 
-*All Solidity contracts can be compiled with [online compiler](http://chriseth.github.io/browser-solidity/) or another compatible.*
+This page describe easy steps for creation your DAO with **AIRA DAO Factory**.
 
-#### Prepare
+### DAO Factory Core
 
-1. [Network connection](https://github.com/airalab/core/wiki/AIRA-Network)
-2. Clone [airalab/core](https://github.com/airalab/core) by **GIT** or download [zip](https://github.com/airalab/core/archive/master.zip)
-3. Install [Node.js](https://nodejs.org) for automatical contract deploying
-4. Enter to repo and run `npm install`
+This contract contains public builder contracts.
 
-### AIRA Deploy tool
+*Ethereum Testnet address:* `0x4b94c11ff4b118cad6d0d1831ecb60586a9241df`
 
-This tool is used for automatical *Solidity* files search, compilation/linking and deploy into network contracts and libraries.
+*ABI:* `[{"constant":true,"inputs":[],"name":"name","outputs":[{"name":"","type":"string"}],"type":"function"},{"constant":true,"inputs":[{"name":"_name","type":"string"}],"name":"getModule","outputs":[{"name":"","type":"address"}],"type":"function"},{"constant":true,"inputs":[{"name":"_module","type":"address"}],"name":"getModuleName","outputs":[{"name":"","type":"string"}],"type":"function"},{"constant":false,"inputs":[],"name":"kill","outputs":[],"type":"function"},{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"interfaceOf","outputs":[{"name":"","type":"string"}],"type":"function"},{"constant":true,"inputs":[],"name":"founder","outputs":[{"name":"","type":"address"}],"type":"function"},{"constant":false,"inputs":[{"name":"_name","type":"string"}],"name":"removeModule","outputs":[],"type":"function"},{"constant":false,"inputs":[{"name":"_owner","type":"address"}],"name":"delegate","outputs":[],"type":"function"},{"constant":true,"inputs":[],"name":"firstModule","outputs":[{"name":"","type":"address"}],"type":"function"},{"constant":true,"inputs":[],"name":"description","outputs":[{"name":"","type":"string"}],"type":"function"},{"constant":true,"inputs":[{"name":"_name","type":"string"}],"name":"isConstant","outputs":[{"name":"","type":"bool"}],"type":"function"},{"constant":true,"inputs":[],"name":"owner","outputs":[{"name":"","type":"address"}],"type":"function"},{"constant":false,"inputs":[{"name":"_name","type":"string"},{"name":"_module","type":"address"},{"name":"_interface","type":"string"},{"name":"_constant","type":"bool"}],"name":"setModule","outputs":[],"type":"function"},{"constant":true,"inputs":[{"name":"_current","type":"address"}],"name":"nextModule","outputs":[{"name":"","type":"address"}],"type":"function"},{"inputs":[{"name":"_name","type":"string"},{"name":"_description","type":"string"}],"type":"constructor"}]`
 
-**AIRA Deploy** arguments:
+Lets take a list of modules by `geth`:
 
-    Usage: node ./aira_deploy.js -I [DIRS] -C [NAME] -A [ARGUMENTS] [--rpc] [--library] --abi
-    
-    Options:
-      -I         Append source file dirs                [default: ""]
-      -C         Contract name                          [required]
-      -A         Contract constructor arguments [JSON]  [default: "[]"]
-      --library  Store deployed library address       
-      --rpc      Web3 RPC provider                      [default: "http://localhost:8545"]
+    > var Core = [{"constant":true,"inputs":[],"name":"name","outputs":[{"nam...
+    > var c = eth.contract(Core).at("0x4b94c11ff4b118cad6d0d1831ecb60586a9241df")
+    > for (var m = c.firstModule(); m != 0; m = c.nextModule(m)) console.log(c.getModuleName(m))
+    Aira Shares ledger
+    Aira Ether account ledger
+    Aira BuilderCore
+    Aira BuilderCashFlow
+    Aira BuilderDAOMarketRegulator
+    Aira BuilderDAOKnowledgeStorage
+    Aira BuilderKnowledgeStorage
+    Aira BuilderKProcess
+    Aira BuilderKObject
+    Aira BuilderMarket
+    Aira BuilderToken
+    Aira BuilderTokenSpec
+    Aira BuilderTokenEther
+    Aira BuilderTokenEmission
+    Aira Cashflow
+    undefined
 
-Usage example:
+All builders ABI defs available [there](https://github.com/airalab/core/tree/master/abi/builder).
 
-    $ ./aira_deploy.js -C Market
+### Making DAO Core 
 
-When success it print deployed contract address, e.g.
-
-    $ ./aira_deploy.js -C Market 
-    Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
-
-**Notice:** the `-A` key is used for contract constructor arguments in *JSON*. 
-
-### DAO Core basic 
+The **Core** is the entrance point to your organisation. It contract contains all modules for fully organisation identity. Owner of **Core** can append new module or remove unused.
 
 The full information about core methods available at [Core API refs](https://github.com/airalab/core/wiki/Core-API).
 
-The **DAO Core** provide functionality:
+Lets create `Core` contract for our future DAO by the **BuilderCore** DAO factory module:
 
-* Infrastructure node list
-* Contract template list
+    var builderCore = eth.contract(BuilderCore).at(c.getModule("Aira BuilderCore"))
 
-**Deploy**
+Taking a price of creating in ethers:
 
-    $ ./aira_deploy.js -C Core -A '["MyDAO", "My first DAO"]' 
-    Deployed: 0x759131e037466200a26edfeaa1c49bd271605f1d
+    > web3.fromWei(builderCore.buildingCost(), "ether")
+    0.01
 
-#### Library ode
+This value should be sended to builder for contract creation.
 
-Many *AIRA* contracts use [libraries](https://github.com/airalab/core/tree/master/sol/lib).
-Before deploying contracts you need register libs first:
+So your also should listen the `Builded` event for catching created contract address:
 
-    ./aira_deploy.js -C AddressArray --library
-    ./aira_deploy.js -C Voting --library
-
-Libraries addreses will be stored into `.libs.json` file and will linked automatical in the future. 
-
-#### Token
-
-The first create DAO currency based on *Token concept*.
-
-The [Token](https://github.com/airalab/core/wiki/Market-API#token) is 
-a contract that store balance of virtual currency for any address. 
-Also *Token* provide functionality for money transfers and approving
-mechanism.
-
-**Deploy**
-
-    $ ./aira_deploy.js -C Token -A '["Shares", "S"]'
-    Deployed: 0x389e5993bf07d81593afe320df9c8ed555e0c8a5
-
-**Using**
-
-The first you need take *Token* ABI by command
-
-    $ ./aira_deploy.js -C Token --abi
-    var Token = [{"constant":true,"inputs":[],"name":"name...
-
-The next select a token by address and store in the var in *geth* console
-
-    > var Token = [{"constant":true,"inputs":[],"name":"name...
-    > var token = eth.contract(Token).at("0x389e5993bf07d81593afe320df9c8ed555e0c8a5")
-
-Token `owner` can call `emission` and `burn` methods for increase or decrease
-total token values, e.g:
-
-    > token.totalSupply()
-    0
-    > token.owner()
-    "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
-    > eth.accounts[0]
-    "0x6fcf49a00de2eec7a5d1c1fc0b82e9f69b0aea1a"
-    > token.emission(100, {from: eth.accounts[0], gas: 1000000})
-    > token.totalSupply()
-    100
-
-Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Token* node into DAO infrastructure:
-
-    > core.setNode("token", token.address, "github://airalab/core/token.sol", {from: eth.accounts[0], gas: 1000000})
-
-#### Market
-
-The next is creating [Market](https://github.com/airalab/core/wiki/Market-API#market) for
-DAO internal trading. *Market* is a special infrastructure node for store [Lot](https://github.com/airalab/core/wiki/Market-API#lot) list
-and fast search for requered sale/buy tokens.
-
-The *Lot* is a contract for automatical token exchange, the both members of deal
-(saler and buyer) approve lot for transfer and lot make a transfer automatical. 
-
-**Deploy**
-
-    $ ./aira_deploy.js -C Market 
-    Deployed: 0x0f0189b1ffa77be3db852e2cfb4c3a3bcfaba461
-
-**Using**
-
-Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Market* node into DAO infrastructure:
-
-    > core.setNode("market", market.address, "github://airalab/core/market.sol", {from: eth.accounts[0], gas: 1000000})
+    builderCore.Builded({},'',function(e,r){console.log('Builded by '+r.args.sender+' at '+r.args.instance)})
+    builderCore.create("MyDAO", "My first DAO created by Aira builder", {from: eth.accounts[0], gas: 1000000, value: web3.toWei(0.1, "ether")})
 
