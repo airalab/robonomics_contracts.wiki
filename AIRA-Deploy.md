@@ -41,7 +41,7 @@ When success it print deployed contract address, e.g.
 
 ### DAO Core basic 
 
-The full information about core methods available at [Core API refs](https://github.com/airalab/core/wiki/Core-API).
+The full information about core methods available at [API refs](https://github.com/airalab/core/wiki/API-Reference).
 
 The **DAO Core** is an etry point to your organisation.
 
@@ -65,7 +65,7 @@ Libraries addreses will be stored into `.libs.json` file and will linked automat
 
 The first create DAO currency based on *Token concept*.
 
-The [Token](https://github.com/airalab/core/wiki/Market-API#token) is 
+The [Token](https://github.com/airalab/core/wiki/API-Reference#token) is 
 a contract that store balance of virtual currency for any address. 
 Also *Token* provide functionality for money transfers and approving
 mechanism.
@@ -97,14 +97,14 @@ total token values, e.g:
     > token.totalSupply()
     100
 
-Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Token* node into DAO infrastructure:
+Now you can [add](https://github.com/airalab/core/wiki/API-Reference#core) *Token* node into DAO infrastructure:
 
     > core.setModule("token", token.address, "github://airalab/core/token.sol", false, {from: eth.accounts[0], gas: 1000000})
 
 #### Market
 
-The next is creating [Market](https://github.com/airalab/core/wiki/Market-API#market) for
-DAO internal trading. *Market* is a special infrastructure node for store [Lot](https://github.com/airalab/core/wiki/Market-API#lot) list
+The next is creating [Market](https://github.com/airalab/core/wiki/API-Reference#market) for
+DAO internal trading. *Market* is a special infrastructure node for store [Lot](https://github.com/airalab/core/wiki/API-Reference#lot) list
 and fast search for requered sale/buy tokens.
 
 The *Lot* is a contract for automatical token exchange, the both members of deal
@@ -117,7 +117,7 @@ The *Lot* is a contract for automatical token exchange, the both members of deal
 
 **Using**
 
-Now you can [add](https://github.com/airalab/core/wiki/Core-API#setnodestring-_name-address-_node-string-_interface-returns-address) *Market* node into DAO infrastructure:
+Now you can [add](https://github.com/airalab/core/wiki/API-Reference#core) *Market* node into DAO infrastructure:
 
     > core.setModule("market", market.address, "github://airalab/core/market.sol", false, {from: eth.accounts[0], gas: 1000000})
 

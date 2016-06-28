@@ -38,7 +38,7 @@ All builders ABI defs available [there](https://github.com/airalab/core/tree/mas
 
 The **Core** is the entrance point to your organisation. It contract contains all modules for fully organisation identity. Owner of **Core** can append new module or remove unused.
 
-The full information about core methods available at [Core API refs](https://github.com/airalab/core/wiki/Core-API).
+The full information about core methods available at [API refs](https://github.com/airalab/core/wiki/API-Reference).
 
 Lets create `Core` contract for our future DAO by the **BuilderCore** DAO factory module:
 
