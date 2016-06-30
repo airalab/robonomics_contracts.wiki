@@ -1,5 +1,3 @@
-## AIRA Core API
-
 * [AddressList](#addresslist-library)
 * [AddressMap](#addressmap-library)
 * [Builder](#builder)
@@ -14,6 +12,7 @@
 * [BuilderKProcess](#builderkprocess)
 * [BuilderKnowledgeStorage](#builderknowledgestorage)
 * [BuilderMarket](#buildermarket)
+* [BuilderShareSale](#buildersharesale)
 * [BuilderToken](#buildertoken)
 * [BuilderTokenEmission](#buildertokenemission)
 * [BuilderTokenEther](#buildertokenether)
@@ -31,6 +30,7 @@
 * [CreatorKProcess](#creatorkprocess-library)
 * [CreatorKnowledgeStorage](#creatorknowledgestorage-library)
 * [CreatorMarket](#creatormarket-library)
+* [CreatorShareSale](#creatorsharesale-library)
 * [CreatorToken](#creatortoken-library)
 * [CreatorTokenEmission](#creatortokenemission-library)
 * [CreatorTokenEther](#creatortokenether-library)
@@ -57,6 +57,7 @@
 * [PlutusCrowdSale](#plutuscrowdsale)
 * [Proposal](#proposal)
 * [ProposalTarget](#proposaltarget)
+* [ShareSale](#sharesale)
 * [TestCase](#testcase)
 * [Token](#token)
 * [TokenEmission](#tokenemission)
@@ -676,6 +677,38 @@ BuilderMarket(_buildingCost, _cashflow, _proposal)
 create() returns (address)
 ```
 Run script creation contract
+##### Returns
+
+1. `address ` - address new contract
+
+
+---
+
+### BuilderShareSale
+ShareSale contract builder
+
+
+#### Constructor
+```js
+BuilderShareSale(_buildingCost, _cashflow, _proposal)
+```
+
+##### Parameters
+
+1. `uint256 _buildingCost` 
+1. `address _cashflow` 
+1. `address _proposal` 
+
+#### create
+```js
+create(_cashflow, _price_wei) returns (address)
+```
+Run script creation contract
+##### Parameters
+
+1. `address _cashflow` is Cashflow address
+1. `uint256 _price_wei` is price of one share in wei
+
 ##### Returns
 
 1. `address ` - address new contract
@@ -1381,6 +1414,45 @@ create() returns (Market)
 ##### Returns
 
 1. `Market ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
+### CreatorShareSale `library`
+
+
+
+#### create
+```js
+create(_cashflow, _price_wei) returns (ShareSale)
+```
+
+##### Parameters
+
+1. `address _cashflow` 
+1. `uint256 _price_wei` 
+
+##### Returns
+
+1. `ShareSale ` - 
 
 #### version
 ```js
@@ -2590,6 +2662,52 @@ setSharePrice(_sharePrice)
 ```js
 targetDone()
 ```
+
+
+---
+
+### ShareSale
+Contract for direct sale shares for cashflow 
+
+
+#### setPrice
+```js
+setPrice(_price_wei)
+```
+Set price of one share in Wei
+##### Parameters
+
+1. `uint256 _price_wei` is share price
+
+#### available
+```js
+available() returns (uint256)
+```
+Get count of shares on contract balance
+##### Returns
+
+1. `uint256 ` - shares on balance
+
+#### Constructor
+```js
+ShareSale(_cashflow, _price_wei)
+```
+Create the contract for given cashflow and start price
+
+**Notice:**After creation you should send shares to contract for sale
+
+##### Parameters
+
+1. `address _cashflow` is a `CashFlow` contract 
+1. `uint256 _price_wei` is a price of one share
+
+#### 
+```js
+()
+```
+This fallback method receive ethers and exchange available shares      by price, setted by owner.
+
+**Notice:**only full packet of shares can be saled
 
 
 ---
