@@ -3,11 +3,11 @@
 * [Builder](#builder)
 * [BuilderCashFlow](#buildercashflow)
 * [BuilderCore](#buildercore)
+* [BuilderCrowdSale](#buildercrowdsale)
 * [BuilderDAO](#builderdao)
 * [BuilderDAOKnowledgeStorage](#builderdaoknowledgestorage)
 * [BuilderDAOMarketAgent](#builderdaomarketagent)
 * [BuilderDAOMarketRegulator](#builderdaomarketregulator)
-* [BuilderIPOStart](#builderipostart)
 * [BuilderKObject](#builderkobject)
 * [BuilderKProcess](#builderkprocess)
 * [BuilderKnowledgeStorage](#builderknowledgestorage)
@@ -22,10 +22,10 @@
 * [Core](#core)
 * [CreatorCashFlow](#creatorcashflow-library)
 * [CreatorCore](#creatorcore-library)
+* [CreatorCrowdSale](#creatorcrowdsale-library)
 * [CreatorDAOKnowledgeStorage](#creatordaoknowledgestorage-library)
 * [CreatorDAOMarketAgent](#creatordaomarketagent-library)
 * [CreatorDAOMarketRegulator](#creatordaomarketregulator-library)
-* [CreatorIPO](#creatoripo-library)
 * [CreatorKObject](#creatorkobject-library)
 * [CreatorKProcess](#creatorkprocess-library)
 * [CreatorKnowledgeStorage](#creatorknowledgestorage-library)
@@ -40,7 +40,6 @@
 * [DAOMarketAgent](#daomarketagent)
 * [DAOMarketRegulator](#daomarketregulator)
 * [FiniteTime](#finitetime)
-* [IPO](#ipo)
 * [KObject](#kobject)
 * [KProcess](#kprocess)
 * [Knowledge](#knowledge)
@@ -54,7 +53,6 @@
 * [Mortal](#mortal)
 * [Object](#object)
 * [Owned](#owned)
-* [PlutusCrowdSale](#plutuscrowdsale)
 * [Proposal](#proposal)
 * [ProposalTarget](#proposaltarget)
 * [ShareSale](#sharesale)
@@ -66,7 +64,6 @@
 * [UnitTests](#unittests)
 * [Voting](#voting-library)
 * [Voting51](#voting51)
-* [WithdrawBarrage](#withdrawbarrage)
 
 ### AddressList `library`
 
@@ -409,6 +406,45 @@ Run script creation contract
 
 ---
 
+### BuilderCrowdSale
+BuilderStart contract
+
+
+#### Constructor
+```js
+BuilderCrowdSale(_buildingCost, _cashflow, _proposal)
+```
+
+##### Parameters
+
+1. `uint256 _buildingCost` 
+1. `address _cashflow` 
+1. `address _proposal` 
+
+#### create
+```js
+create(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (address)
+```
+Run script creation contract
+##### Parameters
+
+1. `address _cashflow` is a cashflow contract
+1. `address _sale` is a saled token
+1. `uint256 _start_time_sec` is start time  in seconds
+1. `uint256 _duration_sec` is a duration in seconds
+1. `uint256 _start_price` is a start price of shares in credits
+1. `uint256 _step` is a step of price in percents
+1. `uint256 _period_sec` is a period of price step in seconds
+1. `uint256 _min_value` is a minimal received value of credits for success finish
+1. `uint256 _end_value` is a complete value of credits for success termination
+
+##### Returns
+
+1. `address ` - address new contract
+
+
+---
+
 ### BuilderDAO
 
 
@@ -529,45 +565,6 @@ Run script creation contract
 1. `address _shares` is address shares token
 1. `address _thesaurus` is address thesaurus
 1. `address _dao_credits` is address credits token
-
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
-### BuilderIPOStart
-BuilderIPOStart contract
-
-
-#### Constructor
-```js
-BuilderIPOStart(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create(_credits, _shares, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (address)
-```
-Run script creation contract
-##### Parameters
-
-1. `address _credits` is a credits token
-1. `address _shares` is a shares token
-1. `uint256 _start_time_sec` is start time of IPO in seconds
-1. `uint256 _duration_sec` is a duration of IPO in seconds
-1. `uint256 _start_price` is a start price of shares in credits
-1. `uint256 _step` is a step of price in percents
-1. `uint256 _period_sec` is a period of price step in seconds
-1. `uint256 _min_value` is a minimal received value of credits for success finish
-1. `uint256 _end_value` is a complete value of credits for success termination
 
 ##### Returns
 
@@ -968,11 +965,24 @@ The DAO core contract basicaly describe the organisation and contain:         ag
 ```js
 Core(_name, _description)
 ```
-
+DAO constructor
 ##### Parameters
 
-1. `string _name` 
-1. `string _description` 
+1. `string _name` is a DAO name
+1. `string _description` is a short DAO description
+
+#### contains
+```js
+contains(_module) returns (bool)
+```
+Fast module exist check
+##### Parameters
+
+1. `address _module` is a module address
+
+##### Returns
+
+1. `bool ` - `true` wnen core contains module
 
 #### isConstant
 ```js
@@ -1137,6 +1147,52 @@ interface() returns (string)
 
 ---
 
+### CreatorCrowdSale `library`
+
+
+
+#### create
+```js
+create(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (CrowdSale)
+```
+
+##### Parameters
+
+1. `address _cashflow` 
+1. `address _sale` 
+1. `uint256 _start_time_sec` 
+1. `uint256 _duration_sec` 
+1. `uint256 _start_price` 
+1. `uint256 _step` 
+1. `uint256 _period_sec` 
+1. `uint256 _min_value` 
+1. `uint256 _end_value` 
+
+##### Returns
+
+1. `CrowdSale ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
 ### CreatorDAOKnowledgeStorage `library`
 
 
@@ -1233,51 +1289,6 @@ create(_shares, _thesaurus, _dao_credits) returns (DAOMarketRegulator)
 ##### Returns
 
 1. `DAOMarketRegulator ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-
----
-
-### CreatorIPO `library`
-
-
-
-#### create
-```js
-create(_cashflow, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (IPO)
-```
-
-##### Parameters
-
-1. `address _cashflow` 
-1. `uint256 _start_time_sec` 
-1. `uint256 _duration_sec` 
-1. `uint256 _start_price` 
-1. `uint256 _step` 
-1. `uint256 _period_sec` 
-1. `uint256 _min_value` 
-1. `uint256 _end_value` 
-
-##### Returns
-
-1. `IPO ` - 
 
 #### version
 ```js
@@ -1644,45 +1655,49 @@ interface() returns (string)
 
 #### Constructor
 ```js
-CrowdSale(_credits, _dao_token, _duration_sec, _price_wei, _price_period, _price_step)
+CrowdSale(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value)
 ```
-Crowdsale constructor
-
-**Notice:**DAO token should be delegated for me
-
+Crowdsale contract constructor
 ##### Parameters
 
-1. `address _credits` is a DAO credits token
-1. `address _dao_token` is a DAO token
-1. `uint256 _duration_sec` is a crowdsale duration in seconds
-1. `uint256 _price_wei` is a start price of one DAO token in Wei
-1. `uint256 _price_period` is a period of price increments in second
-1. `uint256 _price_step` is a price increment in percent e.g. 30% increment on each period
+1. `address _cashflow` is a Cashflow address for send given credits of success end
+1. `address _sale` is a saled token
+1. `uint256 _start_time_sec` is a start time of Crowdsale in UNIX time
+1. `uint256 _duration_sec` is a duration of Crowdsale in seconds
+1. `uint256 _start_price` is a start price of one `_sale` token in cashflow credits
+1. `uint256 _step` is a step of price up in percent
+1. `uint256 _period_sec` is a period of price grown in seconds
+1. `uint256 _min_value` is a minimal value for successfull Crowdsale ending
+1. `uint256 _end_value` is a value when given for immediate Crowdsale ending
 
-#### currentPrice
+#### deal
 ```js
-currentPrice() returns (uint256)
+deal()
+```
+This method is called when user accept
+
+**Notice:**Some credits should be approved for before call 
+
+#### priceCalc
+```js
+priceCalc()
 ```
 
-##### Returns
-
-1. `uint256 ` - 
-
-#### 
+#### done
 ```js
-()
+done()
 ```
-Receive ethers for crowdsale
-#### receiveHook
+This internal method should be called when closed success
+#### fail
 ```js
-receiveHook(_sender, _value)
+fail()
 ```
-Ethers received hook
-##### Parameters
-
-1. `address _sender` is an ether sender address
-1. `uint256 _value` is a value of sended ethers
-
+This internal method should be called when closed fail
+#### refund
+```js
+refund()
+```
+Refund sended credits when is fail
 
 ---
 
@@ -1868,75 +1883,6 @@ onStart()
 onFinish()
 ```
 
-
----
-
-### IPO
-
-
-
-#### Constructor
-```js
-IPO(_cashflow, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value)
-```
-
-##### Parameters
-
-1. `address _cashflow` 
-1. `uint256 _start_time_sec` 
-1. `uint256 _duration_sec` 
-1. `uint256 _start_price` 
-1. `uint256 _step` 
-1. `uint256 _period_sec` 
-1. `uint256 _min_value` 
-1. `uint256 _end_value` 
-
-#### getFreeShares
-```js
-getFreeShares() returns (uint256)
-```
-Available shares getter
-##### Returns
-
-1. `uint256 ` - available shares value
-
-#### getFoundedCredits
-```js
-getFoundedCredits() returns (uint256)
-```
-Founded credits getter
-##### Returns
-
-1. `uint256 ` - founded credits value
-
-#### sign
-```js
-sign()
-```
-This method is called when user accept the IPO
-
-**Notice:**Some credits should be approved for IPO before call 
-
-#### priceCalc
-```js
-priceCalc()
-```
-
-#### done
-```js
-done()
-```
-This internal method should be called when IPO closed success
-#### fail
-```js
-fail()
-```
-This internal method should be called when IPO closed fail
-#### refund
-```js
-refund()
-```
-Refund sended credits when IPO is fail
 
 ---
 
@@ -2502,79 +2448,6 @@ Delegate contract to another person
 
 ---
 
-### PlutusCrowdSale
-
-
-
-#### Constructor
-```js
-PlutusCrowdSale(_credits, _dao_token, _duration_sec, _price_wei, _price_period, _price_step, _start_barrage, _authority1, _authority2)
-```
-PlutusCrowdSale constructor
-##### Parameters
-
-1. `address _credits` is a DAO credits token
-1. `address _dao_token` is a DAO token
-1. `uint256 _duration_sec` is a crowdsale duration in seconds
-1. `uint256 _price_wei` is a start price of one DAO token in Wei
-1. `uint256 _price_period` is a period of price increments in second
-1. `uint256 _price_step` is a price increment in percent e.g. 30% increment on each period
-1. `uint256 _start_barrage` is a start barrage value
-1. `address _authority1` is a barrage curator contract
-1. `address _authority2` is a barrage curator contract
-
-#### onFinish
-```js
-onFinish()
-```
-This method is run on crowdsale finish
-#### exchange
-```js
-exchange()
-```
-exchange available DAO tokens to credits
-
-**Notice:**this method runs only once for one address
-
-#### setBonus
-```js
-setBonus(_start, _stop, _value_percent)
-```
-Set bonus value
-##### Parameters
-
-1. `uint256 _start` is a start time of bonus is active in UNIX time seconds 
-1. `uint256 _stop` is a stop time of bonus
-1. `uint256 _value_percent` is a bonus value in percent 
-
-#### getBonus
-```js
-getBonus(_index) returns (uint256, uint256, uint256)
-```
-
-##### Parameters
-
-1. `uint256 _index` 
-
-##### Returns
-
-1. `uint256 ` - 
-1. `uint256 ` - 
-1. `uint256 ` - 
-
-#### receiveHook
-```js
-receiveHook(_sender, _value)
-```
-Overloaded ethers receive hook
-##### Parameters
-
-1. `address _sender` is an ethers sender
-1. `uint256 _value` is a sended value
-
-
----
-
 ### Proposal
 
 
@@ -3048,36 +2921,6 @@ Refund shares
 
 1. `uint256 _proposal` is a proposal id
 1. `uint256 _count` is how amount of shares should be refunded
-
-
----
-
-### WithdrawBarrage
-
-
-
-#### withdraw
-```js
-withdraw()
-```
-Withdraw ethers for owner
-#### setBarrage
-```js
-setBarrage(_value)
-```
-Proposal a new barrage level
-##### Parameters
-
-1. `uint256 _value` is a barrage level in percent 
-
-#### approveBarrage
-```js
-approveBarrage(_value)
-```
-Approve barrage level in percent, only for authority
-##### Parameters
-
-1. `uint256 _value` is a barrage level in percent 
 
 
 ---
