@@ -6,12 +6,12 @@
 * [BuilderCrowdSale](#buildercrowdsale)
 * [BuilderDAO](#builderdao)
 * [BuilderDAOKnowledgeStorage](#builderdaoknowledgestorage)
-* [BuilderDAOMarketAgent](#builderdaomarketagent)
 * [BuilderDAOMarketRegulator](#builderdaomarketregulator)
 * [BuilderKObject](#builderkobject)
 * [BuilderKProcess](#builderkprocess)
 * [BuilderKnowledgeStorage](#builderknowledgestorage)
 * [BuilderMarket](#buildermarket)
+* [BuilderMarketRuleConstant](#buildermarketruleconstant)
 * [BuilderShareSale](#buildersharesale)
 * [BuilderToken](#buildertoken)
 * [BuilderTokenEmission](#buildertokenemission)
@@ -26,10 +26,12 @@
 * [CreatorDAOKnowledgeStorage](#creatordaoknowledgestorage-library)
 * [CreatorDAOMarketAgent](#creatordaomarketagent-library)
 * [CreatorDAOMarketRegulator](#creatordaomarketregulator-library)
+* [CreatorInfo](#creatorinfo-library)
 * [CreatorKObject](#creatorkobject-library)
 * [CreatorKProcess](#creatorkprocess-library)
 * [CreatorKnowledgeStorage](#creatorknowledgestorage-library)
 * [CreatorMarket](#creatormarket-library)
+* [CreatorMarketRuleConstant](#creatormarketruleconstant-library)
 * [CreatorShareSale](#creatorsharesale-library)
 * [CreatorToken](#creatortoken-library)
 * [CreatorTokenEmission](#creatortokenemission-library)
@@ -508,38 +510,6 @@ Run script creation contract
 
 ---
 
-### BuilderDAOMarketAgent
-BuilderDAOMarketAgent contract
-
-
-#### Constructor
-```js
-BuilderDAOMarketAgent(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create(_thesaurus, _regulator) returns (address)
-```
-Run script creation contract
-##### Parameters
-
-1. `address _thesaurus` is address thesaurus
-1. `address _regulator` is address regulator
-
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
 ### BuilderDAOMarketRegulator
 BuilderDAOMarketRegulator contract
 
@@ -557,13 +527,14 @@ BuilderDAOMarketRegulator(_buildingCost, _cashflow, _proposal)
 
 #### create
 ```js
-create(_shares, _thesaurus, _dao_credits) returns (address)
+create(_shares, _core, _market, _dao_credits) returns (address)
 ```
 Run script creation contract
 ##### Parameters
 
 1. `address _shares` is address shares token
-1. `address _thesaurus` is address thesaurus
+1. `address _core` is DAO core address
+1. `address _market` is DAO market address
 1. `address _dao_credits` is address credits token
 
 ##### Returns
@@ -674,6 +645,37 @@ BuilderMarket(_buildingCost, _cashflow, _proposal)
 create() returns (address)
 ```
 Run script creation contract
+##### Returns
+
+1. `address ` - address new contract
+
+
+---
+
+### BuilderMarketRuleConstant
+BuilderMarketRuleConstant contract
+
+
+#### Constructor
+```js
+BuilderMarketRuleConstant(_buildingCost, _cashflow, _proposal)
+```
+
+##### Parameters
+
+1. `uint256 _buildingCost` 
+1. `address _cashflow` 
+1. `address _proposal` 
+
+#### create
+```js
+create(_emission) returns (address)
+```
+Run script creation contract
+##### Parameters
+
+1. `uint256 _emission` is how amount of tokens should be emissed
+
 ##### Returns
 
 1. `address ` - address new contract
@@ -1238,12 +1240,11 @@ interface() returns (string)
 
 #### create
 ```js
-create(_thesaurus, _regulator) returns (DAOMarketAgent)
+create(_regulator) returns (DAOMarketAgent)
 ```
 
 ##### Parameters
 
-1. `address _thesaurus` 
 1. `address _regulator` 
 
 ##### Returns
@@ -1277,13 +1278,14 @@ interface() returns (string)
 
 #### create
 ```js
-create(_shares, _thesaurus, _dao_credits) returns (DAOMarketRegulator)
+create(_shares, _core, _market, _dao_credits) returns (DAOMarketRegulator)
 ```
 
 ##### Parameters
 
 1. `address _shares` 
-1. `address _thesaurus` 
+1. `address _core` 
+1. `address _market` 
 1. `address _dao_credits` 
 
 ##### Returns
@@ -1304,6 +1306,31 @@ version() returns (string)
 interface() returns (string)
 ```
 
+##### Returns
+
+1. `string ` - 
+
+
+---
+
+### CreatorInfo `library`
+
+
+
+#### version
+```js
+version() returns (string)
+```
+Get version of created contract
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+Get ABI of created contract
 ##### Returns
 
 1. `string ` - 
@@ -1425,6 +1452,44 @@ create() returns (Market)
 ##### Returns
 
 1. `Market ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
+### CreatorMarketRuleConstant `library`
+
+
+
+#### create
+```js
+create(_emission) returns (MarketRuleConstant)
+```
+
+##### Parameters
+
+1. `uint256 _emission` 
+
+##### Returns
+
+1. `MarketRuleConstant ` - 
 
 #### version
 ```js
@@ -1757,29 +1822,12 @@ Decrease shares for given term
 
 #### Constructor
 ```js
-DAOMarketAgent(_thesaurus, _regulator)
+DAOMarketAgent(_regulator)
 ```
 
 ##### Parameters
 
-1. `address _thesaurus` 
 1. `address _regulator` 
-
-#### put
-```js
-put(_name, _token, _value, _price) returns (Lot)
-```
-Place lot on the market
-##### Parameters
-
-1. `string _name` traded item term name
-1. `TokenSpec _token` traded token
-1. `uint256 _value` how much items traded
-1. `uint256 _price` one item price
-
-##### Returns
-
-1. `Lot ` - placed lot address for tracking
 
 #### deal
 ```js
@@ -1803,14 +1851,31 @@ The DAO market regulator is a market regulator with voting procedure
 
 #### Constructor
 ```js
-DAOMarketRegulator(_shares, _thesaurus, _dao_credits)
+DAOMarketRegulator(_shares, _core, _market, _dao_credits)
 ```
 
 ##### Parameters
 
 1. `address _shares` 
-1. `address _thesaurus` 
+1. `address _core` 
+1. `address _market` 
 1. `address _dao_credits` 
+
+#### append
+```js
+append(_seller, _sale, _value, _price) returns (Lot)
+```
+Append new lot into market lot list
+##### Parameters
+
+1. `address _seller` is a seller address
+1. `address _sale` the token to sale by this lot
+1. `uint256 _value` amount of saled tokens
+1. `uint256 _price` how many `_buy` tokens will send for one `_sale`
+
+##### Returns
+
+1. `Lot ` - new lot address
 
 #### sign
 ```js
@@ -2214,6 +2279,15 @@ Lot deal with buyer is a `sender`, see deal(address)
 Token based market contract
 
 
+#### setMode
+```js
+setMode(_open)
+```
+Market mode modifier, the open mode by defaul allow anyone place lot on market     in another case(`false` in open var) only owner can place a lot, this sute is      used e.g. regulator
+##### Parameters
+
+1. `bool _open` is new mode value
+
 #### first
 ```js
 first() returns (Lot)
@@ -2285,22 +2359,6 @@ Remove lot by address from market lot list
 The market agent interface,       market agent is contract presents a person on the market
 
 
-#### put
-```js
-put(_name, _token, _value, _price) returns (Lot)
-```
-Place lot on the market
-##### Parameters
-
-1. `string _name` traded item term name
-1. `TokenSpec _token` traded token
-1. `uint256 _value` how much items traded
-1. `uint256 _price` one item price
-
-##### Returns
-
-1. `Lot ` - placed lot address for tracking
-
 #### deal
 ```js
 deal(_lot) returns (bool)
@@ -2323,11 +2381,12 @@ Market regulator abstract contract,       this contract creates market and `cred
 
 #### Constructor
 ```js
-MarketRegulator(_credits)
+MarketRegulator(_market, _credits)
 ```
 
 ##### Parameters
 
+1. `address _market` 
 1. `address _credits` 
 
 #### sign
