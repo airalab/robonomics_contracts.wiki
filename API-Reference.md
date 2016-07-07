@@ -1,5 +1,7 @@
 * [AddressList](#addresslist-library)
 * [AddressMap](#addressmap-library)
+* [BoardOfDirectors](#boardofdirectors)
+* [BoardOfDirectorsFund](#boardofdirectorsfund)
 * [Builder](#builder)
 * [BuilderCashFlow](#buildercashflow)
 * [BuilderCore](#buildercore)
@@ -18,8 +20,8 @@
 * [BuilderTokenEther](#buildertokenether)
 * [BuilderTokenSpec](#buildertokenspec)
 * [CashFlow](#cashflow)
-* [ContractTemplate](#contracttemplate)
 * [Core](#core)
+* [CoreModify](#coremodify)
 * [CreatorCashFlow](#creatorcashflow-library)
 * [CreatorCore](#creatorcore-library)
 * [CreatorCrowdSale](#creatorcrowdsale-library)
@@ -52,11 +54,12 @@
 * [MarketRegulator](#marketregulator)
 * [MarketRule](#marketrule)
 * [MarketRuleConstant](#marketruleconstant)
+* [Modify](#modify)
 * [Mortal](#mortal)
 * [Object](#object)
 * [Owned](#owned)
 * [Proposal](#proposal)
-* [ProposalTarget](#proposaltarget)
+* [ProposalDoneReceiver](#proposaldonereceiver)
 * [ShareSale](#sharesale)
 * [TestCase](#testcase)
 * [Token](#token)
@@ -278,18 +281,129 @@ Remove item from map by key
 
 ---
 
+### BoardOfDirectors
+
+
+
+#### Constructor
+```js
+BoardOfDirectors(_dao_core, _shares, _credits)
+```
+Board of directors constructor
+##### Parameters
+
+1. `Core _dao_core` is a DAO core register
+1. `Token _shares` is a share holders token
+1. `Token _credits` is a fund token
+
+#### removeCoreModule
+```js
+removeCoreModule(_name, _description, _start_time, _duration_sec)
+```
+Make a proposal for remove module from DAO register
+##### Parameters
+
+1. `string _name` is a module name
+1. `string _description` is a proposal description
+1. `uint256 _start_time` is start time of voting
+1. `uint256 _duration_sec` is duration of voting
+
+#### setCoreModule
+```js
+setCoreModule(_name, _module, _interface, _constant, _description, _start_time, _duration_sec)
+```
+Make a proposal for set new module for the DAO register 
+##### Parameters
+
+1. `string _name` is a module name
+1. `address _module` is a module address
+1. `string _interface` is a link for module interface
+1. `bool _constant` is a flag for constant modules
+1. `string _description` is a proposal description
+1. `uint256 _start_time` is start time of voting
+1. `uint256 _duration_sec` is duration of voting
+
+#### fund
+```js
+fund(_target, _value, _description, _start_time, _duration_sec)
+```
+Make a proposal for funding address
+##### Parameters
+
+1. `address _target` is a target of fund
+1. `uint256 _value` is a value of fund
+1. `string _description` is a proposal description
+1. `uint256 _start_time` is start time of voting
+1. `uint256 _duration_sec` is duration of voting
+
+#### proposalDone
+```js
+proposalDone(_index)
+```
+Service callback function for proposal done tracking
+##### Parameters
+
+1. `uint256 _index` 
+
+#### pollUp
+```js
+pollUp(_new_voting, _count)
+```
+Vote for the new directors token
+
+**Notice:**shares should be approved for this contract
+
+##### Parameters
+
+1. `Token _new_voting` is a new voting token
+1. `uint256 _count` is a count of shares
+
+#### pollDown
+```js
+pollDown(_count)
+```
+Refund shares
+##### Parameters
+
+1. `uint256 _count` is a count of refunded shares
+
+#### checkVotingToken
+```js
+checkVotingToken()
+```
+
+
+---
+
+### BoardOfDirectorsFund
+
+
+
+#### Constructor
+```js
+BoardOfDirectorsFund(_target, _value)
+```
+
+##### Parameters
+
+1. `address _target` 
+1. `uint256 _value` 
+
+
+---
+
 ### Builder
 Builder based contract
 
 
 #### Constructor
 ```js
-Builder(_buildingCost, _cashflow, _proposal)
+Builder(_buildingCostWei, _cashflow, _proposal)
 ```
 Builder constructor
 ##### Parameters
 
-1. `uint256 _buildingCost` is module name
+1. `uint256 _buildingCostWei` is module name
 1. `address _cashflow` is address cashflow
 1. `address _proposal` is address proposal
 
@@ -322,12 +436,12 @@ Set proposal
 
 #### setCost
 ```js
-setCost(_buildingCost)
+setCost(_buildingCostWei)
 ```
 Set building cost
 ##### Parameters
 
-1. `uint256 _buildingCost` is cost
+1. `uint256 _buildingCostWei` is cost
 
 #### deal
 ```js
@@ -700,12 +814,14 @@ BuilderShareSale(_buildingCost, _cashflow, _proposal)
 
 #### create
 ```js
-create(_cashflow, _price_wei) returns (address)
+create(_target, _etherFund, _shares, _price_wei) returns (address)
 ```
 Run script creation contract
 ##### Parameters
 
-1. `address _cashflow` is Cashflow address
+1. `address _target` is a target of funds
+1. `address _etherFund` is a ether wallet token
+1. `address _shares` is a shareholders token contract 
 1. `uint256 _price_wei` is price of one share in wei
 
 ##### Returns
@@ -924,41 +1040,6 @@ Request for release shares by sending
 
 ---
 
-### ContractTemplate
-
-
-
-#### Constructor
-```js
-ContractTemplate(_promisee, _beneficiary)
-```
-
-##### Parameters
-
-1. `address _promisee` 
-1. `address _beneficiary` 
-
-#### signContract
-```js
-signContract() returns (bool)
-```
-
-##### Returns
-
-1. `bool result` - 
-
-#### makeContract
-```js
-makeContract() returns (address)
-```
-
-##### Returns
-
-1. `address ` - 
-
-
----
-
 ### Core
 The DAO core contract basicaly describe the organisation and contain:         agent storage,         infrastructure nodes,         contract templates
 
@@ -1067,6 +1148,48 @@ Remove module by name
 ##### Parameters
 
 1. `string _name` module name
+
+
+---
+
+### CoreModify
+DAO Core modificator
+
+  It's contract can modify core by set/remove modules
+#### Constructor
+```js
+CoreModify(_target)
+```
+
+##### Parameters
+
+1. `Core _target` 
+
+#### modify
+```js
+modify()
+```
+
+#### setModule
+```js
+setModule(_name, _module, _interface, _constant)
+```
+Set core module
+##### Parameters
+
+1. `string _name` is a module name
+1. `address _module` is a module address
+1. `string _interface` is a module interface
+1. `bool _constant` is a flag for set module constant
+
+#### removeModule
+```js
+removeModule(_name)
+```
+Remove module from core register
+##### Parameters
+
+1. `string _name` is a module name
 
 
 ---
@@ -1518,12 +1641,14 @@ interface() returns (string)
 
 #### create
 ```js
-create(_cashflow, _price_wei) returns (ShareSale)
+create(_target, _etherFund, _shares, _price_wei) returns (ShareSale)
 ```
 
 ##### Parameters
 
-1. `address _cashflow` 
+1. `address _target` 
+1. `address _etherFund` 
+1. `address _shares` 
 1. `uint256 _price_wei` 
 
 ##### Returns
@@ -1849,17 +1974,30 @@ Take a deal by given lot
 The DAO market regulator is a market regulator with voting procedure
 
 
+#### currentRuleOf
+```js
+currentRuleOf(_asset) returns (address)
+```
+Rule by asset getter
+##### Parameters
+
+1. `address _asset` is asset address
+
+##### Returns
+
+1. `address ` - rule address or `0x` when no rule setted
+
 #### Constructor
 ```js
 DAOMarketRegulator(_shares, _core, _market, _dao_credits)
 ```
-
+DAO Market regulator
 ##### Parameters
 
-1. `address _shares` 
-1. `address _core` 
-1. `address _market` 
-1. `address _dao_credits` 
+1. `address _shares` is a share holders token for voting actions
+1. `address _core` is a DAO core ref for asset exist checks
+1. `address _market` is a DAO market address
+1. `address _dao_credits` is a common traded asset
 
 #### append
 ```js
@@ -1902,7 +2040,7 @@ pollUp(_asset, _rule, _count)
 Increase poll for given asset
 ##### Parameters
 
-1. `Knowledge _asset` asset for applying the rule
+1. `address _asset` asset for applying the rule
 1. `MarketRule _rule` the rule is maked for given asset
 1. `uint256 _count` how much shares given for increase
 
@@ -1913,7 +2051,7 @@ pollDown(_asset, _count)
 Decrease poll for given asset
 ##### Parameters
 
-1. `Knowledge _asset` asset for applying the rule
+1. `address _asset` asset for applying the rule
 1. `uint256 _count` count of refunded shares
 
 
@@ -2279,14 +2417,14 @@ Lot deal with buyer is a `sender`, see deal(address)
 Token based market contract
 
 
-#### setMode
+#### setRegulator
 ```js
-setMode(_open)
+setRegulator(_enable)
 ```
-Market mode modifier, the open mode by defaul allow anyone place lot on market     in another case(`false` in open var) only owner can place a lot, this sute is      used e.g. regulator
+Market mode modifier, the regulator disabled by defaul allow anyone place lot on market     in another case only owner can place a lot, this sute is used for market regulator
 ##### Parameters
 
-1. `bool _open` is new mode value
+1. `bool _enable` is new regulator mode value
 
 #### first
 ```js
@@ -2459,6 +2597,35 @@ How amount of token emission needed when given lot is deal
 
 ---
 
+### Modify
+Owned contract modificator
+
+  It's abstract contract is a way to make some actions with `Owned` contract delayed.       The use case typically have three steps:         - create modify contract with owned target         - (optional) setup `Modify` contract         - delegate owned contract to `Modify` and `run()` modification
+#### Constructor
+```js
+Modify(_target)
+```
+Contract constructor
+##### Parameters
+
+1. `Owned _target` is a owned target of modification
+
+#### run
+```js
+run()
+```
+Modification runner
+
+**Notice:**the `target` should be delegated to this first
+
+#### modify
+```js
+modify()
+```
+
+
+---
+
 ### Mortal
 Contract for objects that can be morder
 
@@ -2586,14 +2753,18 @@ setSharePrice(_sharePrice)
 
 ---
 
-### ProposalTarget
+### ProposalDoneReceiver
 
 
 
-#### targetDone
+#### proposalDone
 ```js
-targetDone()
+proposalDone(_index)
 ```
+
+##### Parameters
+
+1. `uint256 _index` 
 
 
 ---
@@ -2611,18 +2782,9 @@ Set price of one share in Wei
 
 1. `uint256 _price_wei` is share price
 
-#### available
-```js
-available() returns (uint256)
-```
-Get count of shares on contract balance
-##### Returns
-
-1. `uint256 ` - shares on balance
-
 #### Constructor
 ```js
-ShareSale(_cashflow, _price_wei)
+ShareSale(_target, _etherFund, _shares, _price_wei)
 ```
 Create the contract for given cashflow and start price
 
@@ -2630,7 +2792,9 @@ Create the contract for given cashflow and start price
 
 ##### Parameters
 
-1. `address _cashflow` is a `CashFlow` contract 
+1. `address _target` is a target of funds
+1. `address _etherFund` is a ether wallet token
+1. `address _shares` is a shareholders token contract 
 1. `uint256 _price_wei` is a price of one share
 
 #### 
@@ -2640,6 +2804,11 @@ Create the contract for given cashflow and start price
 This fallback method receive ethers and exchange available shares      by price, setted by owner.
 
 **Notice:**only full packet of shares can be saled
+
+#### kill
+```js
+kill()
+```
 
 
 ---
@@ -2889,14 +3058,14 @@ Current high value poll
 
 #### up
 ```js
-up(_poll, _voter, _value, _shares, _count)
+up(_poll, _voter, _variant, _shares, _count)
 ```
 Increase poll shares for given variant
 ##### Parameters
 
 1. `Voting.Poll _poll` ref to `Poll` structure
 1. `address _voter` 
-1. `address _value` voter variant value
+1. `address _variant` voter variant value
 1. `Token _shares` token represents vote
 1. `uint256 _count` how much votes are given
 
@@ -2914,23 +3083,23 @@ Decrease poll shares of given voter
 
 #### shiftLeft
 ```js
-shiftLeft(_poll, _voter)
+shiftLeft(_poll, _variant)
 ```
 
 ##### Parameters
 
 1. `Voting.Poll _poll` 
-1. `address _voter` 
+1. `address _variant` 
 
 #### shiftRight
 ```js
-shiftRight(_poll, _voter)
+shiftRight(_poll, _variant)
 ```
 
 ##### Parameters
 
 1. `Voting.Poll _poll` 
-1. `address _voter` 
+1. `address _variant` 
 
 
 ---
@@ -2941,23 +3110,28 @@ shiftRight(_poll, _voter)
 The 51% voting
 #### Constructor
 ```js
-Voting51(_shares)
+Voting51(_voting_token, _receiver)
 ```
-
+Create voting contract for given voting token
 ##### Parameters
 
-1. `Token _shares` 
+1. `Token _voting_token` is a token used for voting actions
+1. `ProposalDoneReceiver _receiver` is a receiver for proposal done actions
 
-#### appendProposal
+#### proposal
 ```js
-appendProposal(_target, _description, _start_time)
+proposal(_target, _description, _start_time, _duration_sec)
 ```
 Append new proposal for voting
+
+**Notice:**only voters (accounts with positive voting token balance) can call it
+
 ##### Parameters
 
 1. `address _target` is a proposal target
 1. `string _description` is a proposal description
-1. `uint256 _start_time` 
+1. `uint256 _start_time` is a start time of voting
+1. `uint256 _duration_sec` is a duration of voting
 
 #### vote
 ```js
@@ -2965,21 +3139,21 @@ vote(_count)
 ```
 Voting for current proposal
 
-**Notice:**shares should be approved for voting
+**Notice:**`voting_token` should be approved for voting
 
 ##### Parameters
 
-1. `uint256 _count` is how amount of shares used
+1. `uint256 _count` is how amount of `voting_token` used
 
 #### refund
 ```js
 refund(_proposal, _count)
 ```
-Refund shares
+Refund voting tokens
 ##### Parameters
 
 1. `uint256 _proposal` is a proposal id
-1. `uint256 _count` is how amount of shares should be refunded
+1. `uint256 _count` is how amount of tokens should be refunded
 
 
 ---
