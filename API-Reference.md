@@ -1999,17 +1999,31 @@ DAO Market regulator
 1. `address _market` is a DAO market address
 1. `address _dao_credits` is a common traded asset
 
-#### append
+#### sale
 ```js
-append(_seller, _sale, _value, _price) returns (Lot)
+sale(_sale, _quantity, _price) returns (Lot)
 ```
-Append new lot into market lot list
+Append new lot into the market for sale
 ##### Parameters
 
-1. `address _seller` is a seller address
-1. `address _sale` the token to sale by this lot
-1. `uint256 _value` amount of saled tokens
-1. `uint256 _price` how many `_buy` tokens will send for one `_sale`
+1. `Token _sale` the token to sale by this lot
+1. `uint256 _quantity` amount of tokens to sale;
+1. `uint256 _price` price of one in credits 
+
+##### Returns
+
+1. `Lot ` - new lot address
+
+#### buy
+```js
+buy(_buy, _quantity, _price) returns (Lot)
+```
+Append new lot into the market for buy
+##### Parameters
+
+1. `Token _buy` the token to buy by this lot
+1. `uint256 _quantity` amount of tokens to sale;
+1. `uint256 _price` price of one in credits 
 
 ##### Returns
 
@@ -2024,11 +2038,11 @@ Sign a contract with sender for trading on market
 
 1. `MarketAgent ` - `MarketAgent` instance
 
-#### dealDone
+#### notifyDeal
 ```js
-dealDone(_lot)
+notifyDeal(_lot)
 ```
-Deal done callback, market regulation is maked according      the rules taked from poll stack
+Deal notify callback, market regulation is maked according      the rules taked from poll stack
 ##### Parameters
 
 1. `Lot _lot` is deal description
@@ -2377,7 +2391,7 @@ Token lot for market       presents available deal based on token transfers
 
 #### Constructor
 ```js
-Lot(_seller, _sale, _buy, _value, _price)
+Lot(_seller, _sale, _buy, _quantity_sale, _quantity_buy)
 ```
 Market lot contruction
 ##### Parameters
@@ -2385,8 +2399,8 @@ Market lot contruction
 1. `address _seller` is a seller address
 1. `address _sale` the token to sale by this lot
 1. `address _buy` the token to buy by this lot
-1. `uint256 _value` amount of saled tokens
-1. `uint256 _price` how many `_buy` tokens will send for one `_sale`
+1. `uint256 _quantity_sale` amount of tokens to sale;
+1. `uint256 _quantity_buy` amount of tokens to buy 
 
 #### deal
 ```js
@@ -2463,7 +2477,7 @@ Check for lot placed on market
 
 #### append
 ```js
-append(_seller, _sale, _buy, _value, _price) returns (Lot)
+append(_seller, _sale, _buy, _quantity_sale, _quantity_buy) returns (Lot)
 ```
 Append new lot into market lot list
 ##### Parameters
@@ -2471,8 +2485,8 @@ Append new lot into market lot list
 1. `address _seller` is a seller address
 1. `address _sale` the token to sale by this lot
 1. `address _buy` the token to buy by this lot
-1. `uint256 _value` amount of saled tokens
-1. `uint256 _price` how many `_buy` tokens will send for one `_sale`
+1. `uint256 _quantity_sale` amount of tokens to sale;
+1. `uint256 _quantity_buy` amount of tokens to buy 
 
 ##### Returns
 
@@ -2536,11 +2550,11 @@ Sign a contract with sender for trading on market
 
 1. `MarketAgent ` - `MarketAgent` instance
 
-#### dealDone
+#### notifyDeal
 ```js
-dealDone(_lot)
+notifyDeal(_lot)
 ```
-Deal done callback, this called by market agent      after call deal of `Lot`
+Deal notify callback, this called by market agent      after call deal of `Lot`
 ##### Parameters
 
 1. `Lot _lot` is deal description
