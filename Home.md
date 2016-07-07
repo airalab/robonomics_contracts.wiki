@@ -8,7 +8,7 @@ This contract contains public builder contracts.
 
 *Ethereum Testnet address:* `0x4b94c11ff4b118cad6d0d1831ecb60586a9241df`
 
-*ABI:* https://github.com/airalab/core/blob/master/abi/modules/core.json
+*ABI:* https://github.com/airalab/core/blob/master/abi/modules/Core.json
 
 Lets take a list of modules by `geth`:
 
