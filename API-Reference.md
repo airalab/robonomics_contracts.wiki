@@ -3,42 +3,34 @@
 * [BoardOfDirectors](#boardofdirectors)
 * [BoardOfDirectorsFund](#boardofdirectorsfund)
 * [Builder](#builder)
+* [BuilderBoardOfDirectors](#builderboardofdirectors)
 * [BuilderCashFlow](#buildercashflow)
 * [BuilderCore](#buildercore)
 * [BuilderCrowdSale](#buildercrowdsale)
 * [BuilderDAO](#builderdao)
-* [BuilderDAOKnowledgeStorage](#builderdaoknowledgestorage)
 * [BuilderDAOMarketRegulator](#builderdaomarketregulator)
-* [BuilderKObject](#builderkobject)
-* [BuilderKProcess](#builderkprocess)
-* [BuilderKnowledgeStorage](#builderknowledgestorage)
 * [BuilderMarket](#buildermarket)
 * [BuilderMarketRuleConstant](#buildermarketruleconstant)
 * [BuilderShareSale](#buildersharesale)
 * [BuilderToken](#buildertoken)
 * [BuilderTokenEmission](#buildertokenemission)
 * [BuilderTokenEther](#buildertokenether)
-* [BuilderTokenSpec](#buildertokenspec)
 * [CashFlow](#cashflow)
 * [Core](#core)
 * [CoreModify](#coremodify)
+* [CreatorBoardOfDirectors](#creatorboardofdirectors-library)
 * [CreatorCashFlow](#creatorcashflow-library)
 * [CreatorCore](#creatorcore-library)
 * [CreatorCrowdSale](#creatorcrowdsale-library)
-* [CreatorDAOKnowledgeStorage](#creatordaoknowledgestorage-library)
 * [CreatorDAOMarketAgent](#creatordaomarketagent-library)
 * [CreatorDAOMarketRegulator](#creatordaomarketregulator-library)
 * [CreatorInfo](#creatorinfo-library)
-* [CreatorKObject](#creatorkobject-library)
-* [CreatorKProcess](#creatorkprocess-library)
-* [CreatorKnowledgeStorage](#creatorknowledgestorage-library)
 * [CreatorMarket](#creatormarket-library)
 * [CreatorMarketRuleConstant](#creatormarketruleconstant-library)
 * [CreatorShareSale](#creatorsharesale-library)
 * [CreatorToken](#creatortoken-library)
 * [CreatorTokenEmission](#creatortokenemission-library)
 * [CreatorTokenEther](#creatortokenether-library)
-* [CreatorTokenSpec](#creatortokenspec-library)
 * [CrowdSale](#crowdsale)
 * [DAOKnowledgeStorage](#daoknowledgestorage)
 * [DAOMarketAgent](#daomarketagent)
@@ -292,9 +284,9 @@ BoardOfDirectors(_dao_core, _shares, _credits)
 Board of directors constructor
 ##### Parameters
 
-1. `Core _dao_core` is a DAO core register
-1. `Token _shares` is a share holders token
-1. `Token _credits` is a fund token
+1. `address _dao_core` is a DAO core register
+1. `address _shares` is a share holders token
+1. `address _credits` is a fund token
 
 #### removeCoreModule
 ```js
@@ -458,6 +450,39 @@ Payment for builded contract and a request for release of shares
 
 ---
 
+### BuilderBoardOfDirectors
+BuilderBoardOfDirectors contract
+
+
+#### Constructor
+```js
+BuilderBoardOfDirectors(_buildingCost, _cashflow, _proposal)
+```
+
+##### Parameters
+
+1. `uint256 _buildingCost` 
+1. `address _cashflow` 
+1. `address _proposal` 
+
+#### create
+```js
+create(_dao_core, _shares, _credits) returns (address)
+```
+Run script creation contract
+##### Parameters
+
+1. `address _dao_core` is a DAO core register
+1. `address _shares` is a share holders token
+1. `address _credits` is a fund token
+
+##### Returns
+
+1. `address ` - address new contract
+
+
+---
+
 ### BuilderCashFlow
 BuilderCashFlow contract
 
@@ -592,38 +617,6 @@ create(_dao_name, _dao_description, _shares_name, _shares_symbol, _shares_count)
 
 ---
 
-### BuilderDAOKnowledgeStorage
-BuilderDAOKnowledgeStorage contract
-
-
-#### Constructor
-```js
-BuilderDAOKnowledgeStorage(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create(_thesaurus, _shares) returns (address)
-```
-Run script creation contract
-##### Parameters
-
-1. `address _thesaurus` is address thesaurus
-1. `address _shares` is address shares token
-
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
 ### BuilderDAOMarketRegulator
 BuilderDAOMarketRegulator contract
 
@@ -651,87 +644,6 @@ Run script creation contract
 1. `address _market` is DAO market address
 1. `address _dao_credits` is address credits token
 
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
-### BuilderKObject
-BuilderKObject contract
-
-
-#### Constructor
-```js
-BuilderKObject(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create() returns (address)
-```
-Run script creation contract
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
-### BuilderKProcess
-BuilderKProcess contract
-
-
-#### Constructor
-```js
-BuilderKProcess(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create() returns (address)
-```
-Run script creation contract
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
-### BuilderKnowledgeStorage
-BuilderKnowledgeStorage contract
-
-
-#### Constructor
-```js
-BuilderKnowledgeStorage(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create() returns (address)
-```
-Run script creation contract
 ##### Returns
 
 1. `address ` - address new contract
@@ -923,41 +835,6 @@ Run script creation contract
 
 1. `string _name` is name token
 1. `string _symbol` is symbol token
-
-##### Returns
-
-1. `address ` - address new contract
-
-
----
-
-### BuilderTokenSpec
-BuilderTokenSpec contract
-
-
-#### Constructor
-```js
-BuilderTokenSpec(_buildingCost, _cashflow, _proposal)
-```
-
-##### Parameters
-
-1. `uint256 _buildingCost` 
-1. `address _cashflow` 
-1. `address _proposal` 
-
-#### create
-```js
-create(_name, _symbol, _decimals, _count, _spec) returns (address)
-```
-Run script creation contract
-##### Parameters
-
-1. `string _name` is name token
-1. `string _symbol` is symbol token
-1. `uint8 _decimals` is fixed point position
-1. `uint256 _count` is count of tokens exist
-1. `address _spec` is specification
 
 ##### Returns
 
@@ -1194,6 +1071,46 @@ Remove module from core register
 
 ---
 
+### CreatorBoardOfDirectors `library`
+
+
+
+#### create
+```js
+create(_dao_core, _shares, _credits) returns (BoardOfDirectors)
+```
+
+##### Parameters
+
+1. `address _dao_core` 
+1. `address _shares` 
+1. `address _credits` 
+
+##### Returns
+
+1. `BoardOfDirectors ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
 ### CreatorCashFlow `library`
 
 
@@ -1318,45 +1235,6 @@ interface() returns (string)
 
 ---
 
-### CreatorDAOKnowledgeStorage `library`
-
-
-
-#### create
-```js
-create(_thesaurus, _shares) returns (DAOKnowledgeStorage)
-```
-
-##### Parameters
-
-1. `address _thesaurus` 
-1. `address _shares` 
-
-##### Returns
-
-1. `DAOKnowledgeStorage ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-
----
-
 ### CreatorDAOMarketAgent `library`
 
 
@@ -1454,108 +1332,6 @@ Get version of created contract
 interface() returns (string)
 ```
 Get ABI of created contract
-##### Returns
-
-1. `string ` - 
-
-
----
-
-### CreatorKObject `library`
-
-
-
-#### create
-```js
-create() returns (KObject)
-```
-
-##### Returns
-
-1. `KObject ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-
----
-
-### CreatorKProcess `library`
-
-
-
-#### create
-```js
-create() returns (KProcess)
-```
-
-##### Returns
-
-1. `KProcess ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-
----
-
-### CreatorKnowledgeStorage `library`
-
-
-
-#### create
-```js
-create() returns (KnowledgeStorage)
-```
-
-##### Returns
-
-1. `KnowledgeStorage ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
 ##### Returns
 
 1. `string ` - 
@@ -1775,48 +1551,6 @@ create(_name, _symbol) returns (TokenEther)
 ##### Returns
 
 1. `TokenEther ` - 
-
-#### version
-```js
-version() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-#### interface
-```js
-interface() returns (string)
-```
-
-##### Returns
-
-1. `string ` - 
-
-
----
-
-### CreatorTokenSpec `library`
-
-
-
-#### create
-```js
-create(_name, _symbol, _decimals, _count, _spec) returns (TokenSpec)
-```
-
-##### Parameters
-
-1. `string _name` 
-1. `string _symbol` 
-1. `uint8 _decimals` 
-1. `uint256 _count` 
-1. `address _spec` 
-
-##### Returns
-
-1. `TokenSpec ` - 
 
 #### version
 ```js
