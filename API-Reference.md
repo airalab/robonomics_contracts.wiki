@@ -12,6 +12,7 @@
 * [BuilderMarket](#buildermarket)
 * [BuilderMarketRuleConstant](#buildermarketruleconstant)
 * [BuilderShareSale](#buildersharesale)
+* [BuilderShareholder](#buildershareholder)
 * [BuilderToken](#buildertoken)
 * [BuilderTokenEmission](#buildertokenemission)
 * [BuilderTokenEther](#buildertokenether)
@@ -21,6 +22,7 @@
 * [CreatorBoardOfDirectors](#creatorboardofdirectors-library)
 * [CreatorCashFlow](#creatorcashflow-library)
 * [CreatorCore](#creatorcore-library)
+* [CreatorCoreModify](#creatorcoremodify-library)
 * [CreatorCrowdSale](#creatorcrowdsale-library)
 * [CreatorDAOMarketAgent](#creatordaomarketagent-library)
 * [CreatorDAOMarketRegulator](#creatordaomarketregulator-library)
@@ -28,9 +30,11 @@
 * [CreatorMarket](#creatormarket-library)
 * [CreatorMarketRuleConstant](#creatormarketruleconstant-library)
 * [CreatorShareSale](#creatorsharesale-library)
+* [CreatorShareholder](#creatorshareholder-library)
 * [CreatorToken](#creatortoken-library)
 * [CreatorTokenEmission](#creatortokenemission-library)
 * [CreatorTokenEther](#creatortokenether-library)
+* [CreatorVoting51](#creatorvoting51-library)
 * [CrowdSale](#crowdsale)
 * [DAOKnowledgeStorage](#daoknowledgestorage)
 * [DAOMarketAgent](#daomarketagent)
@@ -53,6 +57,7 @@
 * [Proposal](#proposal)
 * [ProposalDoneReceiver](#proposaldonereceiver)
 * [ShareSale](#sharesale)
+* [Shareholder](#shareholder)
 * [TestCase](#testcase)
 * [Token](#token)
 * [TokenEmission](#tokenemission)
@@ -743,6 +748,39 @@ Run script creation contract
 
 ---
 
+### BuilderShareholder
+BuilderShareholder contract
+
+
+#### Constructor
+```js
+BuilderShareholder(_buildingCost, _cashflow, _proposal)
+```
+
+##### Parameters
+
+1. `uint256 _buildingCost` 
+1. `address _cashflow` 
+1. `address _proposal` 
+
+#### create
+```js
+create(_shares, _count, _recipient) returns (address)
+```
+Run script creation contract
+##### Parameters
+
+1. `address _shares` is a shares token address
+1. `uint256 _count` is a count of shares for transfer
+1. `address _recipient` is a shares recipient
+
+##### Returns
+
+1. `address ` - address new contract
+
+
+---
+
 ### BuilderToken
 BuilderToken contract
 
@@ -1040,7 +1078,7 @@ CoreModify(_target)
 
 ##### Parameters
 
-1. `Core _target` 
+1. `address _target` 
 
 #### modify
 ```js
@@ -1167,6 +1205,44 @@ create(_name, _description) returns (Core)
 ##### Returns
 
 1. `Core ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
+### CreatorCoreModify `library`
+
+
+
+#### create
+```js
+create(_target) returns (CoreModify)
+```
+
+##### Parameters
+
+1. `address _target` 
+
+##### Returns
+
+1. `CoreModify ` - 
 
 #### version
 ```js
@@ -1452,6 +1528,46 @@ interface() returns (string)
 
 ---
 
+### CreatorShareholder `library`
+
+
+
+#### create
+```js
+create(_shares, _count, _recipient) returns (Shareholder)
+```
+
+##### Parameters
+
+1. `address _shares` 
+1. `uint256 _count` 
+1. `address _recipient` 
+
+##### Returns
+
+1. `Shareholder ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
 ### CreatorToken `library`
 
 
@@ -1551,6 +1667,45 @@ create(_name, _symbol) returns (TokenEther)
 ##### Returns
 
 1. `TokenEther ` - 
+
+#### version
+```js
+version() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+#### interface
+```js
+interface() returns (string)
+```
+
+##### Returns
+
+1. `string ` - 
+
+
+---
+
+### CreatorVoting51 `library`
+
+
+
+#### create
+```js
+create(_voting_token, _receiver) returns (Voting51)
+```
+
+##### Parameters
+
+1. `address _voting_token` 
+1. `address _receiver` 
+
+##### Returns
+
+1. `Voting51 ` - 
 
 #### version
 ```js
@@ -2561,6 +2716,32 @@ kill()
 
 ---
 
+### Shareholder
+
+
+
+#### Constructor
+```js
+Shareholder(_shares, _count, _recipient)
+```
+Shareholder contract constructor
+##### Parameters
+
+1. `address _shares` is a shares token address
+1. `uint256 _count` is a count of shares for transfer
+1. `address _recipient` is a shares recipient
+
+#### sign
+```js
+sign()
+```
+Both agree shares transfer
+
+**Notice:**Call to this method you agree to get shares from my owner
+
+
+---
+
 ### TestCase
 Unit test interface 
 
@@ -2863,8 +3044,8 @@ Voting51(_voting_token, _receiver)
 Create voting contract for given voting token
 ##### Parameters
 
-1. `Token _voting_token` is a token used for voting actions
-1. `ProposalDoneReceiver _receiver` is a receiver for proposal done actions
+1. `address _voting_token` is a token used for voting actions
+1. `address _receiver` is a receiver for proposal done actions
 
 #### proposal
 ```js
