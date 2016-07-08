@@ -569,12 +569,13 @@ BuilderCrowdSale(_buildingCost, _cashflow, _proposal)
 
 #### create
 ```js
-create(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (address)
+create(_target, _credits, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (address)
 ```
 Run script creation contract
 ##### Parameters
 
-1. `address _cashflow` is a cashflow contract
+1. `address _target` is a target address for send given credits of success end
+1. `address _credits` is a DAO fund token
 1. `address _sale` is a saled token
 1. `uint256 _start_time_sec` is start time  in seconds
 1. `uint256 _duration_sec` is a duration in seconds
@@ -1271,12 +1272,13 @@ interface() returns (string)
 
 #### create
 ```js
-create(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (CrowdSale)
+create(_target, _credits, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value) returns (CrowdSale)
 ```
 
 ##### Parameters
 
-1. `address _cashflow` 
+1. `address _target` 
+1. `address _credits` 
 1. `address _sale` 
 1. `uint256 _start_time_sec` 
 1. `uint256 _duration_sec` 
@@ -1734,16 +1736,17 @@ interface() returns (string)
 
 #### Constructor
 ```js
-CrowdSale(_cashflow, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value)
+CrowdSale(_target, _credits, _sale, _start_time_sec, _duration_sec, _start_price, _step, _period_sec, _min_value, _end_value)
 ```
 Crowdsale contract constructor
 ##### Parameters
 
-1. `address _cashflow` is a Cashflow address for send given credits of success end
+1. `address _target` is a target address for send given credits of success end
+1. `address _credits` is a DAO fund token
 1. `address _sale` is a saled token
 1. `uint256 _start_time_sec` is a start time of Crowdsale in UNIX time
 1. `uint256 _duration_sec` is a duration of Crowdsale in seconds
-1. `uint256 _start_price` is a start price of one `_sale` token in cashflow credits
+1. `uint256 _start_price` is a start price of one `_sale` token in credits
 1. `uint256 _step` is a step of price up in percent
 1. `uint256 _period_sec` is a period of price grown in seconds
 1. `uint256 _min_value` is a minimal value for successfull Crowdsale ending
