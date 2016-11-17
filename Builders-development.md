@@ -1,4 +1,4 @@
-## Intro
+### Intro
 
 Ethereum-driven smart contracts have ability to instantiate new contracts by execute special opcode. By example:
 
@@ -21,7 +21,7 @@ The second, accounts should compile contracts by source code and send transactio
 AIRA **Core** provide `Creator / Builder` approach to smart contract creation. This is a way to compile and deploy contract binary code at once (maybe verify it by etherscan) and use it. 
 
 * The `Creator` is a Solidity library that holds contract binary code and only can do instantiate contract for caller.
-* The `Builder` is a smart contract that can call many `Creators` and care about first prepare (setup) for contract for caller (and take a fee for author too :).
+* The `Builder` is a smart contract that can call many `Creators` and care about first prepare (setup) of contract for client (and take a fee for author too :).
 
 ### Let's write your own Builder
 
@@ -63,6 +63,8 @@ Go to AIRA **Core** dir and try to compile your token:
 
     var MyToken = [{"constant":true,"inputs":[{"name":"","type":"address"}],"name":"balanceOf","outputs":[{"name":"","type":"uint256"}],"payable":false,"type":"function"},{"constant":false,"inputs":[{"name":"_to","type":"address"},{"name":"_value","type":"uint256"}],"name":"transfer","outputs":[],"payable":false,"type":"function"},{"inputs":[{"name":"initialSupply","type":"uint256"}],"type":"constructor"}];
 
+#### Creator
+
 Let's make a `Creator` for your own token:
 
     $ ./aira_deploy.sh -O -I ~/MyProject/contracts -C MyToken --creator 
@@ -95,3 +97,94 @@ library CreatorMyToken {
 
 This `Creator` exports `create` method for instantiate `MyToken` contract, it can be used by your own `Builder` or any another.
 
+#### Builder
+
+`Builder` is a contract inherit by `Builder.sol` base contract and have name `Builder%CONTRACT%`.
+
+Let's write your own by copy/paste already exist builder from **Core**:
+
+    $ cat > ~/MyProject/contracts/builder/BuilderMyToken.sol
+    pragma solidity ^0.4.2;
+    import 'creator/CreatorMyToken.sol';
+    import './Builder.sol';
+
+    contract BuilderMyToken is Builder {
+        function create(uint256 _initialSupply, address _client) payable returns (address) {
+            if (buildingCostWei > 0 && beneficiary != 0) {
+                // Too low value
+                if (msg.value < buildingCostWei) throw;
+                // Beneficiary send
+                if (!beneficiary.send(buildingCostWei)) throw;
+                // Refund
+                if (msg.value > buildingCostWei) {
+                    if (!msg.sender.send(msg.value - buildingCostWei)) throw;
+                }
+            } else {
+                // Refund all
+                if (msg.value > 0) {
+                    if (!msg.sender.send(msg.value)) throw;
+                }
+            }
+    
+            if (_client == 0)
+                _client = msg.sender;
+    
+            var inst = CreatorMyToken.create(_initialSupply);
+            getContractsOf[_client].push(inst);
+            Builded(_client, inst);
+            inst.transfer(_client, _count);
+            return inst;
+        }
+    }
+
+Explain parts of `Builder` code:
+
+    function create(uint256 _initialSupply) payable returns (address) {
+
+Builder entry point that can catch ethers and give one argument for creator and optional `_client` parameter for contract creation to another person (non sender).
+
+            if (buildingCostWei > 0 && beneficiary != 0) {
+                // Too low value
+                if (msg.value < buildingCostWei) throw;
+                // Beneficiary send
+                if (!beneficiary.send(buildingCostWei)) throw;
+                // Refund
+                if (msg.value > buildingCostWei) {
+                    if (!msg.sender.send(msg.value - buildingCostWei)) throw;
+                }
+            } else {
+                // Refund all
+                if (msg.value > 0) {
+                    if (!msg.sender.send(msg.value)) throw;
+                }
+            } 
+
+This part is payment scheme, only if `buildingCostWei` is positive and `beneficiary` address then payment requered in other case contract creation is free (except txfee). By default contract creation free, if you want to take a fee call `setCost` and `setBeneficiary` from `owner` address.
+
+            var inst = CreatorMyToken.create(_initialSupply);
+            getContractsOf[_client].push(inst);
+            Builded(_client, inst);
+
+Instantiate contract, throw an event and store for future access by `getContractsOf` mapping.
+
+            inst.transfer(_client, _count);
+            return inst;
+
+This code is first setup of instantiated contract. After creation tokens emitted to builder address, `transfer` to `_client` is requered. And finally return contract address.
+
+#### Deployment
+
+The first, you should deploy `Creator` library and write it address into `~/core/.libs.json` library list as pair name/address.
+
+    $ ./aira_deploy.sh -O -I ~/MyProject/contracts -C CreatorMyToken
+
+And edit `.libs.json`:
+
+    $ vi .libs.json
+    {"CreatorMyToken":"0x..."}
+
+The last is deploy `BuilderMyToken`:
+
+    $ ./aira_deploy.sh -O -I ~/MyProject/contracts -C BuilderMyToken
+
+Done. Have a nice day!
